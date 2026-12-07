@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>HKID Check Digit Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="header-text">
+        <h1>HKID Check Digit</h1>
+        <p class="subtitle">Hong Kong Identity Card Modulus-11 Calculator</p>
+      </div>
+      <span class="format-pill" aria-hidden="true">XX999999(X)</span>
+    </header>
+
+    <section class="calculator-card" aria-label="HKID Input and Controls">
+      <form id="hkid-form" novalidate>
+        <div class="fields-row">
+          <div class="field-group field-hkid">
+            <label for="hkid-input">HKID Number <span class="label-hint">(XX999999)</span></label>
+            <input
+              id="hkid-input"
+              name="hkid"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="done"
+              maxlength="8"
+              placeholder="XX999999"
+              aria-describedby="hkid-status"
+            />
+          </div>
+
+          <div class="field-group field-check">
+            <label for="check-digit-output">Check Digit</label>
+            <output
+              id="check-digit-output"
+              for="hkid-input"
+              class="check-output"
+              aria-live="polite"
+            >( )</output>
+          </div>
+        </div>
+
+        <p id="hkid-status" class="status-message" role="alert" aria-live="polite"></p>
+
+        <div class="buttons-row">
+          <button type="submit" id="calculate-btn" class="btn btn-primary">
+            Calculate
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-secondary">
+            Clear
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="explanation-card" aria-label="Detailed Calculation Explanation">
+      <div class="explanation-header">
+        <span class="explanation-title">Calculation Explanation</span>
+        <span id="full-hkid-badge" class="full-hkid-badge" hidden></span>
+      </div>
+      <div
+        id="explanation-box"
+        class="explanation-scroll"
+        tabindex="0"
+        role="region"
+        aria-label="Detailed check digit calculation steps"
+        aria-live="polite"
+      >
+        <div class="placeholder-content">
+          <p class="placeholder-lead">
+            Enter an HKID card number in the format <strong>XX999999</strong> (2 letters + 6 digits, or 1 letter + 6 digits like <code>G123456</code>) and tap <strong>Calculate</strong>.
+          </p>
+          <p>
+            The check digit will appear in <strong>(X)</strong> format, and a complete step-by-step Modulus 11 breakdown will be shown here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-disclaimer">
+      Disclaimer: This site does not store your input data. All calculations are performed locally in your browser.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
